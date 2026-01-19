@@ -1,3 +1,5 @@
+import { Delivery } from "./common";
+
 // TODO: Create a type for course ids, which should be strings
 
 // TODO: Create an interface for courses
@@ -15,4 +17,16 @@
 // once all group members have completed their sections, add the following field:
 // an optional array of program ids that this course is part of
 
-export interface Course {}
+export type CourseId = "000000" | "111111" | "222222" | "333333" | "444444";
+
+export interface Course {
+  id: CourseId;
+  code: "CPRG101";
+  title: "Intro to Computer Science";
+  description: "This course works as an introduction for anyone interested in computers, it goes over fundamentals and should gives students enough understanding to jump off into programming";
+  numOfCredits: 3;
+  termNum: 0;
+  deliveryMethod: Delivery;
+  preReqs: [];
+  note: "This is where a note would be.";
+}

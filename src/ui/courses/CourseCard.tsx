@@ -1,12 +1,31 @@
-import { StyleSheet } from "react-native";
+import { Course } from "@/src/types/course";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 // TODO: Make a Props type for the props of our CourseCard component
+type Props = {
+  course: Course;
+};
 
-export default function CourseCard(/*TODO: Add props here (use desctructuring)*/) {
+export default function CourseCard({ course }: Props) {
   // TODO: Use descructuring to extract values from the course
   // If values need to be modified or altered for display (ex: term number to "Term X"),
   // you can do that directly in the tsx code below, or create new variables here
   // if the values will be used in the log function as well, create variables for them here
+  const {
+    id,
+    code,
+    title,
+    description,
+    credits,
+    termNum,
+    delivery,
+    preReqs,
+    note,
+  } = course;
+
+  const courseInfo = `Course: ${code} | ${title} | credits: ${credits} | Term ${termNum} | ${delivery}`;
+  const coursePrereqs = `Prereqs: ${preReqs}`;
+  const courseNote = `Note: ${note}`;
 
   // TODO: Create a function called logCourseInfo that logs a formatted summary of the course to the console
   // Example output:
@@ -14,6 +33,11 @@ export default function CourseCard(/*TODO: Add props here (use desctructuring)*/
   // Prereqs: CPRG 202, CPRG 101 (displaying the ids initially is fine)
   // Programs: Diploma in Software Development, Degree in Computer Science (once that field has been added)
   // Note: This course is required for the Software Development program.
+  const logCourseInfo = () => {
+    console.log(courseInfo);
+    console.log(coursePrereqs);
+    console.log(courseNote);
+  };
 
   // TODO: Create the TSX for the course card layout
   // There should be a Pressable as the root element, with onPress set to the logCourseInfo function created above
@@ -29,7 +53,22 @@ export default function CourseCard(/*TODO: Add props here (use desctructuring)*/
   // (The three text components above should use the meta style)
   // If there is a note, a Text for the note
 
-  return null;
+  return (
+    <Pressable onPress={logCourseInfo} style={styles.card}>
+      <View style={styles.topRow}>
+        <Text style={styles.code}>{code}</Text>
+        <Text style={styles.credits}>Credits: {credits}</Text>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.desc}>Description: {description}</Text>
+        <Text style={styles.meta}>
+          Term: {termNum} | Course Delivery: {delivery}
+        </Text>
+        <Text style={styles.meta}>Prereqs: {preReqs}</Text>
+        {/* <Text style={styles.meta}>Program: {program}</Text> */}
+        <Text style={styles.note}>Note: {note}</Text>
+      </View>
+    </Pressable>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -40,9 +79,10 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   topRow: {
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-between",
     alignItems: "baseline",
+    columnGap: 2,
   },
   code: {
     fontSize: 14,
